@@ -3,28 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IPL 2026 Super Over Challenge</title>
+    <title>IPL 2026 Super Over</title>
     <style>
-        body { font-family: 'Arial', sans-serif; background: #0a0a23; color: white; text-align: center; margin: 0; padding: 20px; }
-        .game-container { max-width: 500px; margin: auto; background: #1b1b32; padding: 20px; border-radius: 15px; border: 2px solid #ffcc00; box-shadow: 0 0 20px rgba(255, 204, 0, 0.3); }
-        h1 { color: #ffcc00; text-transform: uppercase; margin-bottom: 5px; }
-        .scoreboard { font-size: 24px; margin: 20px 0; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 10px; }
-        .status { font-style: italic; color: #00d4ff; min-height: 25px; margin-bottom: 20px; }
-        .controls button { padding: 15px 25px; margin: 5px; font-size: 18px; cursor: pointer; border: none; border-radius: 50%; background: #ffcc00; color: #0a0a23; font-weight: bold; transition: transform 0.1s; }
-        .controls button:hover { transform: scale(1.1); background: #fff; }
-        .log { text-align: left; font-size: 14px; color: #ccc; max-height: 100px; overflow-y: auto; background: #0a0a23; padding: 10px; border-radius: 5px; }
+        :root { --primary: #ffcc00; --bg: #0a0a23; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: white; text-align: center; margin: 0; padding: 20px; }
+        .game-container { max-width: 500px; margin: auto; background: #1b1b32; padding: 20px; border-radius: 15px; border: 2px solid var(--primary); box-shadow: 0 0 20px rgba(255, 204, 0, 0.2); }
+        
+        /* Team Selection Styles */
+        .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+        .team-btn { padding: 15px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; color: white; transition: 0.2s; }
+        .team-btn:hover { transform: translateY(-3px); filter: brightness(1.2); }
+        
+        .hidden { display: none; }
+        .scoreboard { font-size: 24px; margin: 20px 0; background: rgba(0,0,0,0.4); padding: 15px; border-radius: 10px; border-left: 5px solid var(--primary); }
+        .controls button { width: 60px; height: 60px; margin: 5px; font-size: 20px; cursor: pointer; border: none; border-radius: 50%; background: var(--primary); color: #0a0a23; font-weight: bold; }
+        .log { text-align: left; font-size: 14px; color: #aaa; max-height: 80px; overflow-y: auto; background: #0a0a23; padding: 10px; margin-top: 10px; border-radius: 5px; }
     </style>
 </head>
 <body>
 
     <h1>IPL 2026</h1>
-    <p>Super Over Challenge</p>
 
-    <div class="game-container">
-        <div class="status" id="game-status">Target: 19 runs (6 balls)</div>
+    <div id="selection-screen" class="game-container">
+        <h2>Select Your Team</h2>
+        <div class="team-grid">
+            <button class="team-btn" style="background: #ed1b24;" onclick="startGame('RCB', '#ed1b24')">RCB</button>
+            <button class="team-btn" style="background: #b52e1f;" onclick="startGame('PBKS', '#b52e1f')">PBKS</button>
+            <button class="team-btn" style="background: #004ba0;" onclick="startGame('MI', '#004ba0')">MI</button>
+            <button class="team-btn" style="background: #ffff3c; color: #000;" onclick="startGame('CSK', '#ffff3c')">CSK</button>
+            <button class="team-btn" style="background: #2b1c52;" onclick="startGame('KKR', '#2b1c52')">KKR</button>
+            <button class="team-btn" style="background: #005ea0;" onclick="startGame('GT', '#005ea0')">GT</button>
+        </div>
+    </div>
+
+    <div id="game-screen" class="game-container hidden">
+        <h2 id="team-display">Team</h2>
+        <div id="game-status" style="color: #00d4ff; margin-bottom: 10px;">Target: 19 runs</div>
+        
         <div class="scoreboard">
-            Score: <span id="score">0</span> / <span id="wickets">0</span><br>
-            Balls: <span id="balls">0</span>/6
+            <span id="score">0</span> / <span id="wickets">0</span>
+            <div style="font-size: 14px; color: #888;">Balls: <span id="balls">0</span>/6</div>
         </div>
 
         <div class="controls" id="controls">
@@ -34,31 +52,33 @@
             <button onclick="play(4)">4</button>
             <button onclick="play(6)">6</button>
         </div>
-
-        <p>Recent Commentary:</p>
-        <div class="log" id="log">Welcome to the M. Chinnaswamy Stadium!</div>
+        <div class="log" id="log">The toss is won! Let's play.</div>
     </div>
 
     <script>
-        let score = 0;
-        let balls = 0;
-        let wickets = 0;
+        let score = 0, balls = 0, wickets = 0;
         const target = 19;
 
+        function startGame(teamName, color) {
+            document.getElementById('selection-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+            document.getElementById('team-display').innerText = teamName;
+            document.documentElement.style.setProperty('--primary', color);
+        }
+
         function play(userRuns) {
-            if (balls >= 6 || wickets >= 1) return;
+            if (balls >= 6 || wickets >= 1 || score >= target) return;
 
             balls++;
-            const cpuMove = [1, 2, 3, 4, 6, "OUT"][Math.floor(Math.random() * 6)];
+            const cpuMove = Math.floor(Math.random() * 6) + 1;
             const logElement = document.getElementById('log');
-            const statusElement = document.getElementById('game-status');
 
-            if (userRuns === cpuMove || cpuMove === "OUT") {
+            if (userRuns === cpuMove) {
                 wickets++;
-                logElement.innerHTML = `Ball ${balls}: <b>OUT!</b> Bowled him! <br>` + logElement.innerHTML;
+                logElement.innerHTML = `Ball ${balls}: <b>WICKET!</b> Plumb LBW! <br>` + logElement.innerHTML;
             } else {
                 score += userRuns;
-                logElement.innerHTML = `Ball ${balls}: <b>${userRuns} Runs!</b> Beautiful shot. <br>` + logElement.innerHTML;
+                logElement.innerHTML = `Ball ${balls}: <b>${userRuns} Runs!</b> (CPU picked ${cpuMove}) <br>` + logElement.innerHTML;
             }
 
             updateDisplay();
@@ -74,18 +94,18 @@
         function checkResult() {
             const status = document.getElementById('game-status');
             if (score >= target) {
-                status.innerText = "🏆 YOU WIN! THE CROWD GOES WILD!";
+                status.innerText = "🏆 VICTORY!";
                 status.style.color = "#4eff4e";
                 endGame();
             } else if (balls === 6 || wickets >= 1) {
-                status.innerText = "GAME OVER. Better luck next time!";
+                status.innerText = "DEFEAT. Short by " + (target - score) + " runs.";
                 status.style.color = "#ff4e4e";
                 endGame();
             }
         }
 
         function endGame() {
-            document.getElementById('controls').innerHTML = '<button onclick="location.reload()" style="border-radius:10px; width:100%">Play Again</button>';
+            document.getElementById('controls').innerHTML = '<button onclick="location.reload()" style="width:100%; border-radius:10px;">New Match</button>';
         }
     </script>
 </body>
