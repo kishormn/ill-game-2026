@@ -1,0 +1,16 @@
+{
+  "appId": "com.kishormn.superovercricket",
+  "appName": "Super Over Cricket",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#081018",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "backgroundColor": "#081018"
+    }
+  }
+}

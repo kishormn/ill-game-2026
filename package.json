@@ -1,0 +1,21 @@
+{
+  "name": "super-over-cricket",
+  "version": "1.0.0",
+  "description": "Super Over Cricket — Strategic 2-innings T20 hand-cricket game packaged for Web and Google Play via Capacitor.",
+  "private": true,
+  "scripts": {
+    "sync:web": "node -e \"const fs=require('fs'); fs.mkdirSync('www',{recursive:true}); fs.copyFileSync('index.html','www/index.html');\"",
+    "cap:sync": "npm run sync:web && npx cap sync android",
+    "android:open": "npm run cap:sync && npx cap open android",
+    "android:debug": "npm run cap:sync && ./android/gradlew -p android assembleDebug",
+    "android:bundle": "npm run cap:sync && ./android/gradlew -p android bundleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/app": "^7.1.0",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}

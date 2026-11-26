@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#081018">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>IPL Super Over — Strategic Cricket Arcade</title>
-    <meta name="description" content="Play IPL Super Over: a strategic 2-innings hand-cricket game featuring all 10 IPL franchises, interactive coin toss, animated floodlit stadium pitch, synthesized cricket audio, and career stats.">
+    <title>Super Over Cricket — Strategic T20 Arcade</title>
+    <meta name="description" content="Play Super Over Cricket: a strategic 2-innings hand-cricket game featuring 10 city franchises, interactive coin toss, animated floodlit stadium pitch, synthesized cricket audio, and career stats.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -31,8 +31,8 @@
             --team-primary: #d81920;
             --team-secondary: #1b1f24;
             --team-ink: #ffffff;
-            --font-display: 'Barlow Condensed', 'Impact', system-ui, sans-serif;
-            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', system-ui, sans-serif;
+            --font-body: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             --radius-sm: 8px;
             --radius-md: 12px;
             --radius-lg: 16px;
@@ -1483,7 +1483,7 @@
             <div class="brand">
                 <div class="brand-mark" aria-hidden="true">SO</div>
                 <div>
-                    <h1>IPL Super Over</h1>
+                    <h1>Super Over Cricket</h1>
                     <div class="brand-sub">6 Balls · 2 Wickets · Bat &amp; Bowl</div>
                 </div>
             </div>
@@ -1501,30 +1501,30 @@
                 <div class="section-head">
                     <div>
                         <h2 class="section-title">Choose Your Matchup</h2>
-                        <p class="section-subtitle">Pick from all 10 IPL franchises, choose your rival, and set the AI difficulty.</p>
+                        <p class="section-subtitle">Pick from 10 T20 city franchises, choose your rival, and set the AI difficulty.</p>
                     </div>
                     <div class="difficulty-group" role="group" aria-label="AI Difficulty">
                         <button type="button" class="diff-btn" data-diff="club" id="diff-club">Club</button>
                         <button type="button" class="diff-btn active" data-diff="pro" id="diff-pro">Pro</button>
-                        <button type="button" class="diff-btn" data-diff="final" id="diff-final">IPL Final</button>
+                        <button type="button" class="diff-btn" data-diff="final" id="diff-final">Championship</button>
                     </div>
                 </div>
 
                 <div class="setup-bar">
                     <div class="matchup-preview">
                         <div class="matchup-side">
-                            <div class="mini-badge" id="preview-you-badge">RCB</div>
+                            <div class="mini-badge" id="preview-you-badge">BLR</div>
                             <div>
                                 <div class="matchup-label">Your Team</div>
-                                <div class="matchup-name" id="preview-you-name">Royal Challengers Bengaluru</div>
+                                <div class="matchup-name" id="preview-you-name">Bengaluru Blasters</div>
                             </div>
                         </div>
                         <span class="vs-pill">VS</span>
                         <div class="matchup-side">
-                            <div class="mini-badge" id="preview-cpu-badge">CSK</div>
+                            <div class="mini-badge" id="preview-cpu-badge">CHE</div>
                             <div>
                                 <div class="matchup-label">Opponent</div>
-                                <div class="matchup-name" id="preview-cpu-name">Chennai Super Kings</div>
+                                <div class="matchup-name" id="preview-cpu-name">Chennai Chargers</div>
                             </div>
                         </div>
                     </div>
@@ -1536,13 +1536,13 @@
                         <button type="button" class="tab-btn active" id="tab-pick-you" role="tab" aria-selected="true">1. Pick Your Team</button>
                         <button type="button" class="tab-btn" id="tab-pick-cpu" role="tab" aria-selected="false">2. Pick Opponent</button>
                     </div>
-                    <span class="section-subtitle" id="picker-instruction">Click any franchise to play as them</span>
+                    <span class="section-subtitle" id="picker-instruction">Tap any team to play as them</span>
                 </div>
 
                 <div class="team-grid" id="team-grid"></div>
 
                 <div class="setup-footer">
-                    <div class="venue-note" id="venue-note">Venue: <strong>M. Chinnaswamy Stadium</strong></div>
+                    <div class="venue-note" id="venue-note">Venue: <strong>Garden City Arena</strong></div>
                     <button type="button" class="btn-primary" id="btn-to-toss">Proceed to Toss →</button>
                 </div>
             </section>
@@ -1550,12 +1550,12 @@
             <!-- SCREEN 2: Interactive Coin Toss -->
             <section id="screen-toss" class="panel toss-panel hidden" aria-label="Coin Toss">
                 <h2 class="section-title">Match Toss</h2>
-                <p class="section-subtitle" id="toss-venue-line">M. Chinnaswamy Stadium · Floodlit Pitch</p>
+                <p class="section-subtitle" id="toss-venue-line">Garden City Arena · Floodlit Pitch</p>
 
                 <div class="toss-matchup" style="margin-top: 14px;">
-                    <span class="mini-badge" id="toss-you-badge">RCB</span>
+                    <span class="mini-badge" id="toss-you-badge">BLR</span>
                     <span class="vs-pill">VS</span>
-                    <span class="mini-badge" id="toss-cpu-badge">CSK</span>
+                    <span class="mini-badge" id="toss-cpu-badge">CHE</span>
                 </div>
 
                 <div class="coin-stage">
@@ -1600,7 +1600,7 @@
                 <!-- Broadcast Scoreboard HUD -->
                 <div class="hud-bar">
                     <div class="hud-team">
-                        <div class="hud-team-badge" id="hud-bat-badge">RCB</div>
+                        <div class="hud-team-badge" id="hud-bat-badge">BLR</div>
                         <div>
                             <div class="hud-score-main"><span id="hud-runs">0</span>/<span id="hud-wickets">0</span></div>
                             <div class="hud-score-meta">Overs: <span id="hud-overs">0.0</span> / 1.0 · Wickets left: <span id="hud-w-left">2</span></div>
@@ -1614,7 +1614,7 @@
 
                     <div class="hud-right">
                         <div class="role-pill batting" id="hud-role-pill">YOU ARE BATTING</div>
-                        <div class="hud-opp-info" id="hud-opp-info">Bowling: CSK</div>
+                        <div class="hud-opp-info" id="hud-opp-info">Bowling: CHE</div>
                     </div>
                 </div>
 
@@ -1713,7 +1713,7 @@
                 <button type="button" class="close-btn" id="close-rules" aria-label="Close rules">×</button>
             </div>
             <ul class="rules-list">
-                <li><strong>Full IPL Super Over:</strong> Both teams get <strong>1 over (6 legal balls)</strong> and <strong>2 wickets</strong>. You bat one innings and bowl the other!</li>
+                <li><strong>Full T20 Super Over:</strong> Both teams get <strong>1 over (6 legal balls)</strong> and <strong>2 wickets</strong>. You bat one innings and bowl the other!</li>
                 <li><strong>Enhanced Hand-Cricket Rules:</strong> Pick a number from <strong>1, 2, 3, 4, or 6</strong>. When batting, if your shot <strong>matches</strong> the bowler's trap number, you're <strong>OUT</strong>; otherwise you score those runs. When bowling, matching the batter's number takes a <strong>WICKET</strong>!</li>
                 <li><strong>Risk vs. Reward &amp; AI Patterns:</strong> Bowlers heavily guard boundaries (<strong>4 &amp; 6</strong>) and adapt if you spam the same shot. Read the <strong>Delivery Tell</strong> (batting) or <strong>Batter Stance</strong> (bowling) before every ball.</li>
                 <li><strong>1× Tactical Special per Innings:</strong> While batting, use <strong>Scout</strong> to highlight 2 guaranteed-safe shots for that ball. While bowling, arm <strong>Death Ball</strong> to take a wicket on exact match AND cap any missed trap to max 1 run!</li>
@@ -1730,13 +1730,13 @@
         'use strict';
 
         /* =========================================================
-         * 1. FRANCHISE DATA (All 10 IPL Teams)
+         * 1. FRANCHISE DATA (10 Original T20 City Teams)
          * ========================================================= */
         const TEAMS = [
             {
-                id: 'RCB',
-                name: 'Royal Challengers Bengaluru',
-                venue: 'M. Chinnaswamy Stadium',
+                id: 'BLR',
+                name: 'Bengaluru Blasters',
+                venue: 'Garden City Arena',
                 primary: '#d81920',
                 secondary: '#1d2228',
                 ink: '#ffffff',
@@ -1745,9 +1745,9 @@
                 bowlStyle: 'pace'
             },
             {
-                id: 'CSK',
-                name: 'Chennai Super Kings',
-                venue: 'M. A. Chidambaram Stadium',
+                id: 'CHE',
+                name: 'Chennai Chargers',
+                venue: 'Marina Cricket Ground',
                 primary: '#f9cd05',
                 secondary: '#1d3c8e',
                 ink: '#101820',
@@ -1756,9 +1756,9 @@
                 bowlStyle: 'spin'
             },
             {
-                id: 'MI',
-                name: 'Mumbai Indians',
-                venue: 'Wankhede Stadium',
+                id: 'MUM',
+                name: 'Mumbai Mariners',
+                venue: 'Arabian Sea Oval',
                 primary: '#004ba0',
                 secondary: '#d1ab3e',
                 ink: '#ffffff',
@@ -1767,9 +1767,9 @@
                 bowlStyle: 'yorker'
             },
             {
-                id: 'KKR',
-                name: 'Kolkata Knight Riders',
-                venue: 'Eden Gardens',
+                id: 'KOL',
+                name: 'Kolkata Comets',
+                venue: 'Hooghly Park Stadium',
                 primary: '#3a225d',
                 secondary: '#f2c029',
                 ink: '#f8e5a0',
@@ -1778,9 +1778,9 @@
                 bowlStyle: 'spin'
             },
             {
-                id: 'SRH',
-                name: 'Sunrisers Hyderabad',
-                venue: 'Rajiv Gandhi Intl. Stadium',
+                id: 'HYD',
+                name: 'Hyderabad Hawks',
+                venue: 'Deccan Floodlight Bowl',
                 primary: '#f26522',
                 secondary: '#1c1c1c',
                 ink: '#ffffff',
@@ -1789,9 +1789,9 @@
                 bowlStyle: 'pace'
             },
             {
-                id: 'RR',
-                name: 'Rajasthan Royals',
-                venue: 'Sawai Mansingh Stadium',
+                id: 'JAI',
+                name: 'Jaipur Monarchs',
+                venue: 'Pink City Pavilion',
                 primary: '#e01b78',
                 secondary: '#0a3a7a',
                 ink: '#ffffff',
@@ -1800,9 +1800,9 @@
                 bowlStyle: 'spin'
             },
             {
-                id: 'GT',
-                name: 'Gujarat Titans',
-                venue: 'Narendra Modi Stadium',
+                id: 'AHM',
+                name: 'Ahmedabad Aces',
+                venue: 'Sabarmati Dome',
                 primary: '#1b314c',
                 secondary: '#d4af37',
                 ink: '#f5df96',
@@ -1811,9 +1811,9 @@
                 bowlStyle: 'cutter'
             },
             {
-                id: 'DC',
-                name: 'Delhi Capitals',
-                venue: 'Arun Jaitley Stadium',
+                id: 'DEL',
+                name: 'Delhi Dragons',
+                venue: 'Yamuna Cricket Park',
                 primary: '#17479e',
                 secondary: '#ef1b23',
                 ink: '#ffffff',
@@ -1822,9 +1822,9 @@
                 bowlStyle: 'pace'
             },
             {
-                id: 'PBKS',
-                name: 'Punjab Kings',
-                venue: 'Maharaja Yadavindra Stadium',
+                id: 'PUN',
+                name: 'Punjab Strikers',
+                venue: 'Northern Plains Oval',
                 primary: '#d91f2a',
                 secondary: '#c8a951',
                 ink: '#ffffff',
@@ -1833,9 +1833,9 @@
                 bowlStyle: 'yorker'
             },
             {
-                id: 'LSG',
-                name: 'Lucknow Super Giants',
-                venue: 'Ekana Cricket Stadium',
+                id: 'LCK',
+                name: 'Lucknow Lions',
+                venue: 'Gomti Stadium',
                 primary: '#0057a3',
                 secondary: '#f37021',
                 ink: '#ffffff',
@@ -1848,7 +1848,7 @@
         const SHOTS = [1, 2, 3, 4, 6];
         const MAX_BALLS = 6;
         const MAX_WICKETS = 2;
-        const STATS_KEY = 'ipl_super_over_stats_v1';
+        const STATS_KEY = 'super_over_cricket_stats_v1';
 
         const DELIVERIES = [
             {
@@ -2725,7 +2725,7 @@
                     ctx.restore();
                 }
 
-                // White IPL Match Ball
+                // White T20 Match Ball
                 const radius = 4.8 + bz * 0.025;
                 ctx.fillStyle = '#ffffff';
                 ctx.beginPath();
@@ -2756,13 +2756,13 @@
                 ctx.stroke();
 
                 ctx.fillStyle = b.color;
-                ctx.font = '800 34px "Barlow Condensed", sans-serif';
+                ctx.font = '800 34px "Barlow Condensed", "Roboto Condensed", sans-serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
                 ctx.fillText(b.text, 0, -7);
 
                 ctx.fillStyle = '#e2e8f0';
-                ctx.font = '700 13px "Inter", sans-serif';
+                ctx.font = '700 13px "Inter", "Roboto", sans-serif';
                 ctx.fillText(b.subtext, 0, 20);
                 ctx.restore();
             }
@@ -2776,8 +2776,8 @@
         const stadium = new StadiumRenderer(document.getElementById('stadium-canvas'));
 
         const state = {
-            youTeamId: 'RCB',
-            cpuTeamId: 'CSK',
+            youTeamId: 'BLR',
+            cpuTeamId: 'CHE',
             pickerMode: 'you', // 'you' | 'cpu'
             difficulty: 'pro', // 'club' | 'pro' | 'final'
             coinRot: 0,
@@ -3131,7 +3131,7 @@
             state.userBowlHistory = [];
             state.locked = false;
 
-            const diffLabels = { club: 'Club AI', pro: 'Pro AI', final: 'IPL Final AI' };
+            const diffLabels = { club: 'Club AI', pro: 'Pro AI', final: 'Championship AI' };
             $('match-diff-label').textContent = diffLabels[state.difficulty];
 
             showScreen('match');
@@ -3638,18 +3638,18 @@
             const youInn = inn1.battingSide === 'you' ? inn1 : inn2;
             const cpuInn = inn1.battingSide === 'cpu' ? inn1 : inn2;
 
-            // Tied Super Over -> Real IPL Double Super Over!
+            // Tied Super Over -> Sudden-death Double Super Over!
             if (youInn.runs === cpuInn.runs) {
                 sfx.noBallSiren();
                 $('ov-headline').textContent = 'SUPER OVER TIED!';
                 $('ov-headline').className = 'result-headline tie';
-                $('ov-subtitle').textContent = `Level at ${youInn.runs} runs apiece! Official IPL rules: batting order swaps for Double Super Over #${state.superOverRound + 1}!`;
+                $('ov-subtitle').textContent = `Level at ${youInn.runs} runs apiece! T20 rules: batting order swaps for Double Super Over #${state.superOverRound + 1}!`;
                 $('ov-scorecards').innerHTML = renderScorecardRow(inn1) + renderScorecardRow(inn2);
                 $('ov-actions').innerHTML = `<button type="button" class="btn-primary" id="btn-double-so">Play Double Super Over →</button>`;
                 $('btn-double-so').addEventListener('click', () => {
                     sfx.click();
                     $('modal-overlay').classList.add('hidden');
-                    // Real IPL rule: team that batted 2nd in SO1 bats 1st in SO2
+                    // Official T20 rule: team that batted 2nd in SO1 bats 1st in SO2
                     state.userBatsFirst = inn2.battingSide === 'you';
                     startSuperOver(state.superOverRound + 1);
                 });
@@ -3921,6 +3921,26 @@
                     playBall(num);
                 }
             });
+            // Android hardware back button support when running inside Capacitor
+            if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+                window.Capacitor.Plugins.App.addListener('backButton', () => {
+                    if (!$('modal-stats').classList.contains('hidden')) {
+                        $('modal-stats').classList.add('hidden');
+                        return;
+                    }
+                    if (!$('modal-rules').classList.contains('hidden')) {
+                        $('modal-rules').classList.add('hidden');
+                        return;
+                    }
+                    if (!$('screen-setup').classList.contains('hidden')) {
+                        window.Capacitor.Plugins.App.exitApp();
+                        return;
+                    }
+                    $('modal-overlay').classList.add('hidden');
+                    renderSetupScreen();
+                    showScreen('setup');
+                });
+            }
         }
 
         // Initialize App
